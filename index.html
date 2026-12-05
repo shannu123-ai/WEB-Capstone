@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090910">
+  <title>GraphMind | Intelligent Knowledge Engine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="app-container">
+
+    <div class="background-bubbles">
+      <span class="bubble bubble-one"></span>
+      <span class="bubble bubble-two"></span>
+      <span class="bubble bubble-three"></span>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i data-lucide="network"></i></div>
+        <div>
+          <h1>GraphMind<span>.</span></h1>
+          <p>INTELLIGENCE ENGINE</p>
+        </div>
+      </div>
+
+      <p class="nav-label">WORKSPACE</p>
+
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard">
+          <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+        </button>
+        <button class="nav-link" data-page="documents">
+          <i data-lucide="files"></i><span>Documents</span>
+        </button>
+        <button class="nav-link" data-page="knowledge-graph">
+          <i data-lucide="network"></i><span>Knowledge Graph</span>
+        </button>
+        <button class="nav-link" data-page="semantic-search">
+          <i data-lucide="search"></i><span>Semantic Search</span>
+        </button>
+        <button class="nav-link" data-page="query-explorer">
+          <i data-lucide="git-branch"></i><span>Query Explorer</span>
+        </button>
+        <button class="nav-link" data-page="analytics">
+          <i data-lucide="chart-no-axes-combined"></i><span>Analytics</span>
+        </button>
+        <button class="nav-link" data-page="history">
+          <i data-lucide="history"></i><span>Search History</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-status">
+          <span class="status-indicator"></span>
+          SYSTEM ONLINE
+        </div>
+        <p>Discover connections.<br>Explore knowledge.</p>
+        <div class="sidebar-profile">
+          <div class="profile-avatar">G</div>
+          <div>
+            <strong>GraphMind User</strong>
+            <small>Personal Workspace</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="breadcrumb">WORKSPACE <span>/</span> <strong id="page-title">Dashboard</strong></p>
+          <h2>Knowledge Workspace</h2>
+        </div>
+        <div class="topbar-right">
+          <span class="system-ready"><span class="status-indicator"></span> System Ready</span>
+          <div class="top-avatar">G</div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+
+        <div class="welcome-banner">
+          <div class="welcome-content">
+            <span class="eyebrow">YOUR INTELLIGENCE WORKSPACE</span>
+            <h2>Knowledge at your fingertips<span>.</span></h2>
+            <p>Transform information into connected knowledge. Discover relationships and explore your information intelligently.</p>
+          </div>
+          <div class="welcome-art">
+            <i data-lucide="brain-circuit"></i>
+          </div>
+        </div>
+
+        <div class="search-bar dashboard-search">
+          <i data-lucide="search"></i>
+          <input id="dashboard-search-input" type="text" placeholder="Ask anything about your knowledge base...">
+          <button id="dashboard-search-button">Search <i data-lucide="arrow-up-right"></i></button>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">OVERVIEW</span>
+            <h3>Workspace Overview</h3>
+            <p>Your knowledge base at a glance</p>
+          </div>
+          <span class="live-label"><span class="status-indicator"></span> LIVE DATA</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card pink-card">
+            <div class="stat-top">
+              <div class="stat-icon"><i data-lucide="file-text"></i></div>
+              <span class="stat-label">LIBRARY</span>
+            </div>
+            <h3 id="total-documents">0</h3>
+            <p>Documents uploaded</p>
+          </article>
+
+          <article class="stat-card purple-card">
+            <div class="stat-top">
+              <div class="stat-icon"><i data-lucide="brain"></i></div>
+              <span class="stat-label">KNOWLEDGE</span>
+            </div>
+            <h3 id="total-entities">12</h3>
+            <p>Knowledge entities</p>
+          </article>
+
+          <article class="stat-card blue-card">
+            <div class="stat-top">
+              <div class="stat-icon"><i data-lucide="git-branch"></i></div>
+              <span class="stat-label">CONNECTIONS</span>
+            </div>
+            <h3 id="total-relationships">13</h3>
+            <p>Relationships identified</p>
+          </article>
+
+          <article class="stat-card green-card">
+            <div class="stat-top">
+              <div class="stat-icon"><i data-lucide="activity"></i></div>
+              <span class="stat-label">ACTIVITY</span>
+            </div>
+            <h3 id="total-searches">0</h3>
+            <p>Searches performed</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel graph-preview-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Knowledge Network</h3>
+                <p>Explore connected concepts</p>
+              </div>
+              <button class="text-link" data-action="view-graph">Explore graph <i data-lucide="arrow-up-right"></i></button>
+            </div>
+            <div class="graph-preview" id="dashboard-graph-preview">
+              <div class="graph-placeholder">
+                <i data-lucide="network"></i>
+                <p>Loading knowledge network...</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Recent Activity</h3>
+                <p>Your latest workspace actions</p>
+              </div>
+              <i data-lucide="activity" class="panel-icon"></i>
+            </div>
+            <div class="activity-list" id="recent-activity"></div>
+          </article>
+        </div>
+
+        <article class="panel quick-panel">
+          <div class="panel-header">
+            <div>
+              <h3>Quick Actions</h3>
+              <p>Jump into your workspace</p>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <button class="primary-btn" data-action="upload"><i data-lucide="upload"></i> Upload Document</button>
+            <button class="secondary-btn" data-action="search"><i data-lucide="search"></i> Search Knowledge</button>
+            <button class="secondary-btn" data-action="explore"><i data-lucide="git-branch"></i> Explore Connections</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section class="page" id="page-documents">
+        <div class="page-heading">
+          <span class="eyebrow">KNOWLEDGE INPUT</span>
+          <h2>Document Library</h2>
+          <p>Upload and manage the documents in your knowledge workspace.</p>
+        </div>
+
+        <div class="upload-zone" id="upload-zone">
+          <div class="upload-icon"><i data-lucide="cloud-upload"></i></div>
+          <h3>Upload your documents</h3>
+          <p>Drag and drop files here, or click to browse.</p>
+          <p>Supported formats: PDF and TXT · Maximum size: 5 MB</p>
+          <input id="file-input" type="file" accept=".pdf,.txt" multiple>
+        </div>
+
+        <article class="panel">
+          <div class="document-toolbar">
+            <div>
+              <h3>Your Documents</h3>
+              <p class="muted-text">Manage your uploaded files</p>
+            </div>
+            <select class="filter-select" id="document-filter">
+              <option value="all">All files</option>
+              <option value="pdf">PDF files</option>
+              <option value="txt">TXT files</option>
+            </select>
+          </div>
+          <div class="document-list" id="document-list"></div>
+        </article>
+      </section>
+
+      <!-- KNOWLEDGE GRAPH -->
+      <section class="page" id="page-knowledge-graph">
+        <div class="page-heading">
+          <span class="eyebrow">VISUAL EXPLORATION</span>
+          <h2>Knowledge Graph</h2>
+          <p>Explore entities and discover how different concepts connect.</p>
+        </div>
+
+        <article class="panel">
+          <div class="graph-toolbar">
+            <div class="search-bar">
+              <i data-lucide="search"></i>
+              <input id="graph-search" type="text" placeholder="Find an entity...">
+            </div>
+            <button class="secondary-btn" id="reset-graph"><i data-lucide="maximize"></i> Fit graph</button>
+            <button class="secondary-btn" id="show-all-graph"><i data-lucide="network"></i> Show all</button>
+          </div>
+
+          <div class="graph-container" id="knowledge-network"></div>
+
+          <div class="graph-legend">
+            <span class="legend-item"><span class="legend-dot concept"></span> Concepts</span>
+            <span class="legend-item"><span class="legend-dot person"></span> Technologies</span>
+            <span class="legend-item"><span class="legend-dot document"></span> Documents</span>
+          </div>
+
+          <div class="entity-details" id="entity-details">
+            <h3>Select an entity</h3>
+            <p>Click any node in the graph to view its details and connections.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SEMANTIC SEARCH -->
+      <section class="page" id="page-semantic-search">
+        <div class="page-heading">
+          <span class="eyebrow">INTELLIGENT DISCOVERY</span>
+          <h2>Knowledge Search</h2>
+          <p>Search across your knowledge base and discover related information.</p>
+        </div>
+
+        <div class="search-hero">
+          <h3>What would you like to discover?</h3>
+          <p>Enter a concept, technology or topic to find matching knowledge.</p>
+          <div class="search-bar">
+            <i data-lucide="search"></i>
+            <input id="semantic-search-input" type="text" placeholder="Try Artificial Intelligence or Python...">
+            <button id="semantic-search-button">Explore <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+
+        <div class="suggestion-list">
+          <button class="suggestion-chip">Artificial Intelligence</button>
+          <button class="suggestion-chip">Machine Learning</button>
+          <button class="suggestion-chip">Python</button>
+          <button class="suggestion-chip">Data Science</button>
+          <button class="suggestion-chip">Neural Networks</button>
+        </div>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Search Results</h3>
+              <p>Relevant information from your knowledge base</p>
+            </div>
+          </div>
+          <div class="results-list" id="search-results">
+            <div class="empty-state">
+              <i data-lucide="search"></i>
+              Enter a search query to explore your knowledge base.
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- QUERY EXPLORER -->
+      <section class="page" id="page-query-explorer">
+        <div class="page-heading">
+          <span class="eyebrow">RELATIONSHIP DISCOVERY</span>
+          <h2>Query Explorer</h2>
+          <p>Find how two entities are connected through your knowledge graph.</p>
+        </div>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Find a Connection</h3>
+              <p>Choose a starting entity and a destination entity.</p>
+            </div>
+          </div>
+
+          <div class="query-form">
+            <div class="input-group">
+              <label for="source-entity">SOURCE ENTITY</label>
+              <input class="form-input" id="source-entity" list="entity-options" placeholder="e.g. Artificial Intelligence">
+            </div>
+
+            <div class="input-group">
+              <label for="target-entity">TARGET ENTITY</label>
+              <input class="form-input" id="target-entity" list="entity-options" placeholder="e.g. Python">
+            </div>
+
+            <button class="primary-btn" id="find-connection"><i data-lucide="git-merge"></i> Find Path</button>
+          </div>
+
+          <datalist id="entity-options"></datalist>
+
+          <div class="connection-result" id="connection-results">
+            <div class="empty-state">
+              <i data-lucide="route"></i>
+              Your connection path will appear here.
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="page" id="page-analytics">
+        <div class="page-heading">
+          <span class="eyebrow">WORKSPACE INSIGHTS</span>
+          <h2>Analytics</h2>
+          <p>Visualize the structure of your knowledge base.</p>
+        </div>
+
+        <div class="analytics-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Entity Distribution</h3>
+                <p>Knowledge items by category</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="entity-chart"></canvas>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Relationship Types</h3>
+                <p>Connections across the graph</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="relationship-chart"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEARCH HISTORY -->
+      <section class="page" id="page-history">
+        <div class="page-heading">
+          <span class="eyebrow">YOUR ACTIVITY</span>
+          <h2>Search History</h2>
+          <p>Review your recent knowledge discovery sessions.</p>
+        </div>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Recent Searches</h3>
+              <p>Your previous queries</p>
+            </div>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        GRAPHMIND <span>•</span> INTELLIGENT KNOWLEDGE ENGINE
+      </footer>
+    </main>
+  </div>
+
+  <!-- DOCUMENT PREVIEW MODAL -->
+  <div class="modal" id="preview-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="preview-title">Document Preview</h3>
+        <button class="modal-close" aria-label="Close preview">×</button>
+      </div>
+      <div class="preview-content" id="preview-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
